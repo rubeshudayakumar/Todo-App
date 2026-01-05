@@ -1,0 +1,32 @@
+version: '3.8'
+services:
+  mongodb:
+    image: mongo:6.0
+    restart: always
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: ./backend
+    ports:
+      - '5001:5001'
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/todo-app
+      - JWT_SECRET=supersecretjwt
+      - PORT=5001
+    depends_on:
+      - mongodb
+
+  frontend:
+    build: ./frontend
+    ports:
+      - '3000:3000'
+    # REACT_APP_API_URL should be defined in frontend/.env (not hardcoded here) for build-time usage
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
+    driver: local

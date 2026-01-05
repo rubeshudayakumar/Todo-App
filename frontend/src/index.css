@@ -1,0 +1,31 @@
+:root{
+  --bg:#f5f7fa;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --primary:#2563eb;
+  --danger:#ef4444;
+  --success:#16a34a;
+}
+*{box-sizing:border-box}
+body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial; background:var(--bg); margin:0; padding:0; color:#111827 }
+.container { max-width: 900px; margin: 40px auto; background: var(--card); padding: 22px; border-radius: 10px; box-shadow: 0 8px 30px rgba(2,6,23,0.08); }
+.header { display:flex; justify-content:space-between; align-items:center; margin-bottom: 18px }
+.header h2{ margin:0; font-size:1.25rem; color:var(--primary) }
+.nav { display:flex; gap:8px }
+.btn { cursor:pointer; padding:8px 12px; border-radius:8px; border:1px solid transparent; background:#f3f4f6; color:#111827 }
+.btn-primary { background:var(--primary); color:#fff }
+.btn-danger { background:var(--danger); color:#fff }
+.btn-ghost { background:transparent; border:1px solid #e5e7eb }
+input, button, textarea { padding:10px; border-radius:8px; border:1px solid #e6e9ee }
+input:focus, textarea:focus { outline:none; box-shadow:0 0 0 3px rgba(37,99,235,0.12); border-color:var(--primary) }
+.form-row { display:flex; gap:8px }
+.login-form, .register-form { display:flex; flex-direction:column; gap:10px; max-width:420px }
+.card { background:#fbfdff; padding:16px; border-radius:8px; border:1px solid #f1f5f9 }
+.todo-list { margin-top:12px }
+.todo-item { display:flex; justify-content:space-between; align-items:center; padding:12px; border-radius:8px; margin-bottom:8px; border:1px solid #eef2f7 }
+.todo-item .left { display:flex; align-items:center; gap:10px }
+.todo-item.completed { opacity:0.7; text-decoration:line-through }
+.todo-title { font-size:1rem }
+.todo-actions { display:flex; gap:8px }
+.empty { text-align:center; color:var(--muted); padding:20px }
+.small { font-size:0.9rem; color:var(--muted) }

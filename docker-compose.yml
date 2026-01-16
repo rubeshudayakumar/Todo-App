@@ -4,12 +4,13 @@ services:
     image: mongo:6.0
     restart: always
     ports:
-      - '27017:27017'
+      - '27020:27017'
     volumes:
-      - mongo-data:/data/db
+      - todo-data:/data/db
 
   backend:
     build: ./backend
+    container_name: todo-app-backend-container
     ports:
       - '5001:5001'
     environment:
@@ -21,12 +22,15 @@ services:
 
   frontend:
     build: ./frontend
+    container_name: todo-app-frontend-container
     ports:
-      - '3000:3000'
+      - '3003:3000'
+    environment:
+      - REACT_APP_API_URL=http://52.66.137.26:5001
     # REACT_APP_API_URL should be defined in frontend/.env (not hardcoded here) for build-time usage
     depends_on:
       - backend
 
 volumes:
-  mongo-data:
+  todo-data:
     driver: local
